@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Smart Tools Hindi - रोजमर्रा के काम के लिए मुफ्त ऑनलाइन टूल।">
+<meta name="theme-color" content="#10233f">
+<title>Smart Tools Hindi | Free Online Tools</title>
+<style>
+:root{--navy:#10233f;--blue:#2463eb;--ink:#172033;--muted:#667085;--bg:#f4f7fb;--card:#fff;--line:#e5eaf2;--green:#0b8f62}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#10233f,#1c4b83);color:white;padding:24px 16px 34px}
+.wrap{max-width:1000px;margin:auto}.top{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:13px;background:#fff;color:#1d55b8;display:grid;place-items:center;font-size:23px;font-weight:900}
+.brand{font-weight:800;font-size:20px}.tag{font-size:12px;color:#c8d8f0}.hero{padding:28px 0 8px}.hero h1{font-size:clamp(27px,6vw,42px);margin:0 0 8px}.hero p{color:#d7e4f6;margin:0;line-height:1.6}
+main{padding:22px 16px 50px}.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:15px}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 5px 18px #10233f0a}
+.card h2{font-size:18px;margin:0 0 7px}.card p{font-size:13px;color:var(--muted);margin:0 0 15px}
+label{display:block;font-size:13px;font-weight:650;margin:10px 0 6px}input,textarea,select{width:100%;border:1px solid #d7deea;border-radius:10px;padding:11px 12px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:90px;resize:vertical}
+button{border:0;border-radius:10px;background:var(--blue);color:#fff;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer;margin-top:10px}button.secondary{background:#eaf0ff;color:#174db4}button:active{transform:translateY(1px)}
+.result{margin-top:12px;padding:11px;border-radius:10px;background:#f0f7ff;color:#17417e;font-size:14px;min-height:40px;overflow-wrap:anywhere}
+.full{grid-column:1/-1}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:110px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:22px 16px 35px}
+.small{font-size:12px;color:var(--muted);line-height:1.6}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><div class="logo">S</div><div><div class="brand">Smart Tools Hindi</div><div class="tag">Simple • Free • Useful</div></div></div>
+  <section class="hero"><h1>आपके काम के मुफ्त ऑनलाइन टूल</h1><p>गणना करें, उम्र निकालें और टेक्स्ट गिनें — आसानी से, सीधे अपने मोबाइल पर।</p></section>
+</div></header>
+<main class="wrap">
+<div class="tools">
+<section class="card"><h2>🧮 Calculator</h2><p>साधारण गणित की गणना करें।</p>
+<label for="calc">गणित का सवाल</label><input id="calc" inputmode="decimal" placeholder="उदाहरण: (25 + 5) * 2">
+<button onclick="calculate()">गणना करें</button><div class="result" id="calcResult">उत्तर यहाँ दिखाई देगा।</div>
+</section>
+<section class="card"><h2>🎂 Age Calculator</h2><p>जन्मतिथि से उम्र जानें।</p>
+<label for="dob">जन्मतिथि</label><input id="dob" type="date">
+<button onclick="ageCalc()">उम्र निकालें</button><div class="result" id="ageResult">आपकी उम्र यहाँ दिखाई देगी।</div>
+</section>
+<section class="card"><h2>📝 Word Counter</h2><p>शब्द, अक्षर और स्पेस गिनें।</p>
+<label for="words">अपना टेक्स्ट लिखें</label><textarea id="words" placeholder="यहाँ लिखना शुरू करें..." oninput="countWords()"></textarea>
+<div class="result" id="wordResult">शब्द: 0 | अक्षर: 0</div>
+</section>
+<section class="card"><h2>🔠 Text Case Converter</h2><p>English टेक्स्ट का अक्षर रूप बदलें।</p>
+<label for="caseText">अपना टेक्स्ट</label><textarea id="caseText" placeholder="type your text here"></textarea>
+<div class="row"><button onclick="convertCase('upper')">UPPERCASE</button><button class="secondary" onclick="convertCase('lower')">lowercase</button></div>
+<button class="secondary" onclick="convertCase('title')">Title Case</button>
+<div class="result" id="caseResult">बदला हुआ टेक्स्ट यहाँ दिखेगा।</div>
+</section>
+<section class="card full"><h2>ℹ️ Smart Tools Hindi के बारे में</h2><p>यह शुरुआती संस्करण है। सभी टूल आपके ब्राउज़र में चलते हैं; आपका लिखा टेक्स्ट किसी सर्वर पर नहीं भेजा जाता।</p><div class="small">सुझाव या सहायता के लिए: अपनी संपर्क ईमेल यहाँ जोड़ें। वेबसाइट प्रकाशित करने से पहले इस पंक्ति को अपने वास्तविक संपर्क विवरण से अपडेट करें।</div></section>
+</div>
+</main>
+<footer>© <span id="year"></span> Smart Tools Hindi · उपयोगी टूल, आसान अनुभव</footer>
+<script>
+function calculate(){
+ const s=document.getElementById('calc').value.trim();
+ const out=document.getElementById('calcResult');
+ if(!s){out.textContent='पहले गणित का सवाल लिखें।';return}
+ // Only allow numbers and basic arithmetic symbols; no eval().
+ if(!/^[0-9+\\-*/().%\\s]+$/.test(s)){out.textContent='कृपया केवल अंक और + − × ÷ ( ) % का उपयोग करें।';return}
+ try{
+  const tokens=s.match(/(?:\\d+(?:\\.\\d*)?|\\.\\d+)|[()+\\-*/%]/g);
+  if(!tokens || tokens.join('')!==s.replace(/\\s/g,'')) throw 0;
+  let i=0;
+  function expr(){let v=term();while(tokens[i]==='+'||tokens[i]==='-'){let op=tokens[i++],r=term();v=op==='+'?v+r:v-r}return v}
+  function term(){let v=factor();while(['*','/','%'].includes(tokens[i])){let op=tokens[i++],r=factor();if((op==='/'||op==='%')&&r===0)throw 0;v=op==='*'?v*r:op==='/'?v/r:v%r}return v}
+  function factor(){if(tokens[i]==='+'){i++;return factor()}if(tokens[i]==='-'){i++;return -factor()}if(tokens[i]==='('){i++;let v=expr();if(tokens[i++]!==')')throw 0;return v}let n=Number(tokens[i++]);if(!Number.isFinite(n))throw 0;return n}
+  let result=expr();if(i!==tokens.length||!Number.isFinite(result))throw 0;
+  out.textContent='उत्तर: '+Number(result.toFixed(10));
+ }catch(e){out.textContent='यह सवाल समझ नहीं आया। उदाहरण: (25 + 5) * 2'}
+}
+function ageCalc(){
+ const v=document.getElementById('dob').value, out=document.getElementById('ageResult');
+ if(!v){out.textContent='कृपया जन्मतिथि चुनें।';return}
+ const b=new Date(v+'T00:00:00'),t=new Date();
+ if(b>t){out.textContent='जन्मतिथि आज या आज से पहले की होनी चाहिए।';return}
+ let y=t.getFullYear()-b.getFullYear(),m=t.getMonth()-b.getMonth(),d=t.getDate()-b.getDate();
+ if(d<0){m--;d+=new Date(t.getFullYear(),t.getMonth(),0).getDate()}
+ if(m<0){y--;m+=12}
+ out.textContent=`उम्र: ${y} साल, ${m} महीने और ${d} दिन`;
+}
+function countWords(){
+ const s=document.getElementById('words').value;
+ const trimmed=s.trim();
+ const words=trimmed?trimmed.split(/\\s+/u).length:0;
+ document.getElementById('wordResult').textContent=`शब्द: ${words} | अक्षर (स्पेस सहित): ${s.length} | अक्षर (स्पेस बिना): ${s.replace(/\\s/g,'').length}`;
+}
+function convertCase(mode){
+ const s=document.getElementById('caseText').value;
+ let r=mode==='upper'?s.toUpperCase():mode==='lower'?s.toLowerCase():s.toLowerCase().replace(/\\b\\w/g,c=>c.toUpperCase());
+ document.getElementById('caseResult').textContent=r||'पहले टेक्स्ट लिखें।';
+}
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body></html>
